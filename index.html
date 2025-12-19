@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Background Color Changer</title>
+</head>
+<body>
+    <style> 
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Grid layout for buttons */
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            flex-direction:row-reverse;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .yellow { background-color: yellow; }
+        .blue { background-color: blue; color: white; }
+        .green { background-color: green; color: white; }
+        .random { background-color: orange; color: white; }
+    </style>
+
+    <div class="container">
+        <h2>Background Color Changer</h2>
+
+        <div class="button-grid">
+            <button class="yellow" onclick="changeColor('yellow')">Yellow</button>
+            <button class="blue" onclick="changeColor('blue')">Blue</button>
+            <button class="green" onclick="changeColor('green')">Green</button>
+            <button class="random" onclick="randomColor()">Random</button>
+        </div>
+    </div>
+
+    <script>
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+        function randomColor() {
+            let random = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            document.body.style.backgroundColor = random;
+        }
+    </script>
+
+</body>
+</html>
